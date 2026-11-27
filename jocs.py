@@ -61,6 +61,7 @@ def janken():
             jugant = False
 
     # Resultat final
+    print("\nResultat final -> Tu:", punts_jugador, " Robot:", punts_robot)
     if punts_jugador > punts_robot:
         print("Has guanyat la partida!")
     elif punts_robot > punts_jugador:
@@ -80,18 +81,24 @@ def nana():
 
     # Bucle fins que l'encertis
     while not encertat:
-        try:
-            numero = int(input("Quin número és? "))
-        except ValueError:
+        resposta = input("Quin número és? ")
+
+        # Comprovem que sigui un número
+        if not resposta.isdigit():
             print("Això no és un número. Torna-ho a provar.")
-            continue
-
-        intents = intents + 1
-
-        if numero > secret:
-            print("Massa alt")
-        elif numero < secret:
-            print("Massa baix")
         else:
-            print("Felicitats! L'has encertat en", intents, "intents!")
-            encertat = True
+            numero = int(resposta)
+
+            # Comprovem que estigui entre 1 i 100
+            if numero < 1 or numero > 100:
+                print("El número ha d'estar entre 1 i 100.")
+            else:
+                # Comptem l'intent i donem una pista
+                intents = intents + 1
+                if numero > secret:
+                    print("Massa alt")
+                elif numero < secret:
+                    print("Massa baix")
+                else:
+                    print("Felicitats! L'has encertat en", intents, "intents!")
+                    encertat = True
